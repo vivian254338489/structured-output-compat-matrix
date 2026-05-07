@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProductComparison",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["products", "winner", "reason"],
+  "properties": {
+    "products": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "price", "pros", "cons"],
+        "properties": {
+          "name": { "type": "string" },
+          "price": { "type": "number" },
+          "pros": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "cons": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "winner": { "type": "string" },
+    "reason": { "type": "string" }
+  }
+}

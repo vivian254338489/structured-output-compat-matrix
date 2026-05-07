@@ -1,0 +1,26 @@
+name: Schema case
+description: Suggest a JSON Schema scenario for the matrix.
+title: "[Schema case]: "
+labels: ["schema-case"]
+body:
+  - type: input
+    id: case-name
+    attributes:
+      label: Case name
+      placeholder: "Nullable fields with enum fallback"
+    validations:
+      required: true
+  - type: textarea
+    id: schema
+    attributes:
+      label: JSON Schema
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this case matters
+      description: Explain the compatibility question this schema helps answer.
+    validations:
+      required: true

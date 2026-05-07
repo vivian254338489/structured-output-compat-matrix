@@ -1,0 +1,30 @@
+{
+  "name": "structured-output-compat-matrix",
+  "version": "0.1.0",
+  "description": "Test strict JSON Schema outputs across OpenAI-compatible providers and export a compatibility matrix.",
+  "type": "module",
+  "bin": {
+    "structured-output-compat-matrix": "./bin/matrix.js"
+  },
+  "scripts": {
+    "matrix": "node ./bin/matrix.js",
+    "check": "node ./scripts/check.js"
+  },
+  "keywords": [
+    "structured outputs",
+    "json schema strict",
+    "response schema",
+    "openai compatible json mode",
+    "compatibility matrix"
+  ],
+  "author": "vivian254338489",
+  "license": "MIT",
+  "homepage": "https://www.tken.shop/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vivian254338489/structured-output-compat-matrix.git"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

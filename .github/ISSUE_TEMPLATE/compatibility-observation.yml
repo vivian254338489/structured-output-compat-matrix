@@ -1,0 +1,55 @@
+name: Compatibility observation
+description: Record a neutral structured-output compatibility observation.
+title: "[Observation]: "
+labels: ["observation"]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider or endpoint
+      description: Name or base URL being observed.
+      placeholder: "https://example.test/v1"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: "provider-model-name"
+    validations:
+      required: true
+  - type: dropdown
+    id: scenario
+    attributes:
+      label: Scenario
+      options:
+        - Strict object response_schema
+        - Enum plus required fields
+        - Nested arrays of typed objects
+        - OpenAI compatible JSON mode fallback
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Fixture status
+      options:
+        - supported
+        - partial
+        - gap
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Neutral observation
+      description: Describe what was observed without ranking provider quality.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction notes
+      description: Include request shape, schema, and validation method where possible.
+    validations:
+      required: false

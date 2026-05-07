@@ -1,0 +1,82 @@
+{
+  "scenarios": [
+    {
+      "id": "strict-object",
+      "title": "Strict object response_schema",
+      "requestShape": "response_format.json_schema.strict"
+    },
+    {
+      "id": "enum-and-required",
+      "title": "Enum plus required fields",
+      "requestShape": "JSON Schema enum, required, additionalProperties=false"
+    },
+    {
+      "id": "nested-array",
+      "title": "Nested arrays of typed objects",
+      "requestShape": "array items with object properties"
+    },
+    {
+      "id": "json-mode-fallback",
+      "title": "OpenAI compatible JSON mode fallback",
+      "requestShape": "response_format.type=json_object"
+    }
+  ],
+  "providers": [
+    {
+      "name": "TKEN OpenAI-compatible endpoint",
+      "baseUrl": "https://www.tken.shop/v1",
+      "model": "configure-your-model",
+      "endpointStyle": "chat.completions",
+      "observations": {
+        "strict-object": {
+          "status": "partial",
+          "observation": "Fixture marks the request shape as accepted for local documentation examples.",
+          "gap": "Run a live check before publishing provider-specific guarantees."
+        },
+        "enum-and-required": {
+          "status": "partial",
+          "observation": "Schema shape can be represented in OpenAI-compatible request payloads.",
+          "gap": "Fixture does not verify model-side enum adherence."
+        },
+        "nested-array": {
+          "status": "partial",
+          "observation": "Nested object arrays are included in local examples.",
+          "gap": "Fixture does not measure long output truncation behavior."
+        },
+        "json-mode-fallback": {
+          "status": "supported",
+          "observation": "JSON mode fallback request shape is included for clients that do not expose strict schema helpers.",
+          "gap": ""
+        }
+      }
+    },
+    {
+      "name": "Reference OpenAI-compatible provider",
+      "baseUrl": "https://api.example.test/v1",
+      "model": "example-structured-model",
+      "endpointStyle": "chat.completions",
+      "observations": {
+        "strict-object": {
+          "status": "supported",
+          "observation": "Fixture response matches the declared top-level object schema.",
+          "gap": ""
+        },
+        "enum-and-required": {
+          "status": "supported",
+          "observation": "Fixture response includes required fields and a listed enum value.",
+          "gap": ""
+        },
+        "nested-array": {
+          "status": "partial",
+          "observation": "Fixture includes nested arrays but omits one optional metadata field.",
+          "gap": "Document optional field handling separately."
+        },
+        "json-mode-fallback": {
+          "status": "supported",
+          "observation": "Fixture response is valid JSON object output.",
+          "gap": ""
+        }
+      }
+    }
+  ]
+}
